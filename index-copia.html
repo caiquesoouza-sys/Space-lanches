@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Space Lanches</title>
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+	<style>
+		   body {
+			   background: #fff;
+			   font-family: 'Segoe UI', Arial, sans-serif;
+			   margin: 0;
+			   padding: 0;
+			   min-height: 100vh;
+		   }
+		   header {
+			   display: flex;
+			   align-items: center;
+			   justify-content: space-between;
+			   background: linear-gradient(90deg, #111 60%, #4ecb8f 100%);
+			   color: #111;
+			   padding: 20px 40px;
+			   box-shadow: 0 2px 12px #0002;
+		   }
+		   .logo {
+			   font-size: 2.3rem;
+			   font-weight: bold;
+			   letter-spacing: 2px;
+			   color: #fff;
+			   text-shadow: 1px 2px 8px #0008;
+		   }
+		   .admin-gear {
+			   cursor: pointer;
+			   font-size: 2.1rem;
+			   color: #4ecb8f;
+			   background: #111;
+			   border-radius: 50%;
+			   padding: 8px 12px;
+			   border: 2px solid #4ecb8f;
+			   transition: background 0.2s, color 0.2s;
+			   box-shadow: 0 2px 8px #0002;
+		   }
+		   .admin-gear:hover {
+			   background: #4ecb8f;
+			   color: #111;
+		   }
+		   .categories {
+			   display: flex;
+			   justify-content: center;
+			   gap: 18px;
+			   margin: 36px 0 28px 0;
+			   flex-wrap: wrap;
+			   padding: 0 10vw;
+		   }
+		   .category-btn {
+			   background: #fff;
+			   color: #4ecb8f;
+			   border: 2px solid #4ecb8f;
+			   padding: 12px 32px;
+			   border-radius: 24px;
+			   font-weight: bold;
+			   font-size: 1.08rem;
+			   cursor: pointer;
+			   transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+			   box-shadow: 0 2px 8px #0001;
+			   margin-bottom: 8px;
+		   }
+		   .category-btn.active, .category-btn:hover {
+			   background: #4ecb8f;
+			   color: #111;
+		   }
+		   .products {
+			   display: flex;
+			   flex-wrap: wrap;
+			   justify-content: center;
+			   gap: 32px;
+			   margin: 0 32px 40px 32px;
+		   }
+		   .card {
+			   background: #fff;
+			   border: 1.5px solid #e0f7ee;
+			   border-radius: 22px;
+			   box-shadow: 0 6px 24px #0001, 0 1.5px 8px #4ecb8f22;
+			   width: 260px;
+			   padding: 26px 20px 20px 20px;
+			   display: flex;
+			   flex-direction: column;
+			   align-items: center;
+			   transition: transform 0.18s, box-shadow 0.18s;
+		   }
+		   .card:hover {
+			   transform: translateY(-8px) scale(1.035);
+			   box-shadow: 0 12px 36px #4ecb8f33, 0 2px 12px #0002;
+			   border-color: #4ecb8f;
+		   }
+		   .card img {
+			   width: 140px;
+			   height: 140px;
+			   object-fit: cover;
+			   border-radius: 16px;
+			   margin-bottom: 14px;
+			   box-shadow: 0 4px 16px #4ecb8f22, 0 2px 8px #0002;
+		   }
+		   .card .name {
+			   font-size: 1.22rem;
+			   font-weight: bold;
+			   color: #111;
+			   margin-bottom: 6px;
+			   text-align: center;
+			   letter-spacing: 0.5px;
+		   }
+		   .card .price {
+			   color: #4ecb8f;
+			   font-weight: bold;
+			   font-size: 1.12rem;
+			   margin-bottom: 10px;
+		   }
+		   .card .desc {
+			   font-size: 1rem;
+			   color: #444;
+			   margin-bottom: 12px;
+			   text-align: center;
+			   min-height: 40px;
+		   }
+		   .card .qty {
+			   width: 70px;
+			   margin-bottom: 10px;
+			   padding: 4px 6px;
+			   border-radius: 8px;
+			   border: 1.5px solid #4ecb8f;
+			   text-align: center;
+			   font-size: 1rem;
+			   background: #f8fffc;
+		   }
+		   .card button {
+			   background: linear-gradient(90deg, #4ecb8f 60%, #fff 100%);
+			   color: #111;
+			   border: none;
+			   padding: 9px 22px;
+			   border-radius: 16px;
+			   font-weight: bold;
+			   font-size: 1.07rem;
+			   cursor: pointer;
+			   transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+			   margin-top: 6px;
+			   box-shadow: 0 2px 8px #4ecb8f22, 0 1px 4px #0001;
+		   }
+		   .card button:hover {
+			   background: #111;
+			   color: #fff;
+			   box-shadow: 0 4px 16px #4ecb8f33;
+		   }
+		   /* Modal admin refinado */
+		   #admin-modal {
+			   display: none;
+			   position: fixed;
+			   top: 0; left: 0;
+			   width: 100vw; height: 100vh;
+			   background: rgba(0,0,0,0.45);
+			   z-index: 1000;
+			   align-items: center;
+			   justify-content: center;
+		   }
+		   #admin-modal .admin-box {
+			   background: #fff;
+			   padding: 36px 28px 28px 28px;
+			   border-radius: 20px;
+			   min-width: 340px;
+			   max-width: 98vw;
+			   position: relative;
+			   box-shadow: 0 8px 32px #0003;
+		   }
+		   #admin-modal button.close-btn {
+			   position: absolute;
+			   top: 10px; right: 16px;
+			   font-size: 1.5rem;
+			   background: none;
+			   border: none;
+			   color: #111;
+			   cursor: pointer;
+			   font-weight: bold;
+		   }
+		   #admin-modal input, #admin-modal textarea, #admin-modal select {
+			   padding: 8px;
+			   border-radius: 8px;
+			   border: 1px solid #ccc;
+			   margin-bottom: 10px;
+			   width: 100%;
+			   font-size: 1rem;
+		   }
+		   #admin-modal h2, #admin-modal h3 {
+			   color: #111;
+			   margin-bottom: 16px;
+		   }
+		   #admin-modal table {
+			   width: 100%;
+			   border-collapse: collapse;
+			   margin-top: 10px;
+		   }
+		   #admin-modal th, #admin-modal td {
+			   padding: 8px 6px;
+			   border-bottom: 1px solid #eee;
+			   text-align: left;
+		   }
+		   #admin-modal th {
+			   background: #f6f6f6;
+			   color: #111;
+		   }
+		   #admin-modal tr:last-child td {
+			   border-bottom: none;
+		   }
+		   #admin-modal .admin-action-btn {
+			   background: #4ecb8f;
+			   color: #111;
+			   border: none;
+			   border-radius: 8px;
+			   padding: 5px 12px;
+			   font-weight: bold;
+			   margin-right: 4px;
+			   cursor: pointer;
+			   transition: background 0.2s, color 0.2s;
+		   }
+		   #admin-modal .admin-action-btn:hover {
+			   background: #111;
+			   color: #fff;
+		   }
+		   @media (max-width: 600px) {
+			   header { flex-direction: column; padding: 10px 2vw; }
+			   .logo { font-size: 1.1rem; }
+			   .products { gap: 8px; margin: 0 1vw 12px 1vw; }
+			   .card { width: 98vw; max-width: 98vw; min-width: 0; padding: 16px 4vw 16px 4vw; }
+			   #admin-modal .admin-box { min-width: 98vw; padding: 18px 4vw 18px 4vw; }
+			   .categories { gap: 6px; padding: 0 1vw; margin: 12px 0 12px 0; }
+			   .category-btn { padding: 10px 4vw; font-size: 1.05rem; min-width: 120px; }
+			   .card button, .category-btn, #cart-modal button, #admin-modal .admin-action-btn {
+				   font-size: 1.1rem;
+				   padding: 12px 0;
+				   min-width: 120px;
+			   }
+			   input, select, textarea {
+				   font-size: 1.1rem !important;
+				   padding: 10px !important;
+			   }
+			   #cart-modal > div { min-width: 98vw !important; padding: 18px 4vw 18px 4vw !important; }
+		   }
+	</style>
+</head>
+<body>
+   <header>
+	  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+		 <span class="admin-gear" title="Área do Administrador" onclick="openAdmin()">&#9881;</span>
+		 <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+			<span class="logo">Space Lanches</span>
+			<span style="color:#fff;font-size:1.08rem;font-weight:400;letter-spacing:1px;text-shadow:0 1px 6px #0007;">O melhor lanche da região</span>
+		 </div>
+		 <span class="cart-icon" title="Carrinho" onclick="openCart()" style="position:relative;">
+			<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4ecb8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2.5 5h2l2.5 12h11l2-8H7.5"/></svg>
+			<span id="cart-count" style="position:absolute;top:-8px;right:-12px;background:#4ecb8f;color:#111;font-weight:bold;font-size:0.95rem;padding:1px 7px;border-radius:10px;min-width:18px;text-align:center;">0</span>
+		 </span>
+	  </div>
+   </header>
+			   <div id="admin-modal">
+				   <div class="admin-box">
+					   <button class="close-btn" onclick="closeAdmin()">&times;</button>
+					   <div id="admin-content">
+						   <!-- Conteúdo da área admin será inserido aqui -->
+					   </div>
+				   </div>
+			   </div>
+			   <nav class="categories">
+				   <button class="category-btn active" onclick="filterCategory('artesanais')">Hambúrgueres Artesanais</button>
+				   <button class="category-btn" onclick="filterCategory('tradicionais')">Hambúrgueres Tradicionais</button>
+				   <button class="category-btn" onclick="filterCategory('pizza')">Pizza</button>
+				   <button class="category-btn" onclick="filterCategory('porcao')">Porção</button>
+				   <button class="category-btn" onclick="filterCategory('bebidas')">Bebidas</button>
+			   </nav>
+			   <main>
+				   <section class="products" id="products">
+					   <!-- Cards de produtos serão inseridos aqui via JS -->
+				   </section>
+			   </main>
+			   <div id="cart-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#0007;z-index:1200;align-items:center;justify-content:center;">
+				   <div style="background:#fff;padding:32px 24px 24px 24px;border-radius:18px;min-width:320px;max-width:95vw;position:relative;box-shadow:0 8px 32px #0003;">
+					   <button onclick="closeCart()" style="position:absolute;top:8px;right:12px;font-size:1.3rem;background:none;border:none;cursor:pointer;">&times;</button>
+					   <h2 style="color:#111;margin-bottom:16px;">Seu Carrinho</h2>
+					   <div id="cart-content">Seu carrinho está vazio.</div>
+					   <form id="checkout-form" style="margin-top:18px;display:none;flex-direction:column;gap:10px;">
+						   <h3 style="color:#222;margin-bottom:6px;">Dados para entrega</h3>
+						   <input required placeholder="Nome completo" id="cli-nome" style="padding:8px;border-radius:8px;border:1px solid #ccc;">
+						   <input required placeholder="Endereço completo" id="cli-endereco" style="padding:8px;border-radius:8px;border:1px solid #ccc;">
+						   <input required placeholder="Número de celular" id="cli-numero" type="tel" style="padding:8px;border-radius:8px;border:1px solid #ccc;">
+						   <select required id="cli-pagamento" style="padding:8px;border-radius:8px;border:1px solid #ccc;">
+							   <option value="">Forma de pagamento</option>
+							   <option>Dinheiro</option>
+							   <option>Pix</option>
+							   <option>Cartão</option>
+						   </select>
+						   <button type="submit" style="background:#4ecb8f;color:#111;font-weight:bold;padding:10px 0;border-radius:10px;border:none;font-size:1.1rem;margin-top:8px;">Imprimir pedido</button>
+					   </form>
+				   </div>
+			   </div>
+	</main>
+	<script>
+			   let carrinho = [];
+
+			   function openCart() {
+				   renderCart();
+				   document.getElementById('cart-modal').style.display = 'flex';
+			   }
+			   function closeCart() {
+				   document.getElementById('cart-modal').style.display = 'none';
+			   }
+			   function renderCart() {
+				   const cartDiv = document.getElementById('cart-content');
+				   if (!carrinho.length) {
+					   cartDiv.innerHTML = '<p>Seu carrinho está vazio.</p>';
+					   document.getElementById('cart-count').innerText = '0';
+					   return;
+				   }
+				   let total = 0;
+				   let html = '<table style="width:100%;border-collapse:collapse;">';
+				   html += '<tr><th></th><th>Produto</th><th>Qtd</th><th>Unitário</th><th>Subtotal</th><th></th></tr>';
+				   carrinho.forEach((item, i) => {
+					   const prod = produtos.find(p => p.id === item.id);
+					   const subtotal = prod.preco * item.qtd;
+					   total += subtotal;
+					   html += `<tr>
+						   <td><img src='${prod.foto}' style='width:38px;height:38px;object-fit:cover;border-radius:6px;box-shadow:0 1px 4px #0002;'></td>
+						   <td>${prod.nome}</td>
+						   <td>${item.qtd}</td>
+						   <td>R$ ${prod.preco.toFixed(2)}</td>
+						   <td>R$ ${subtotal.toFixed(2)}</td>
+						   <td><button onclick="removeFromCart(${i})" style="color:red;background:none;border:none;font-size:1.1rem;cursor:pointer;">Excluir</button></td>
+					   </tr>`;
+				   });
+				   html += `</table><div style='margin-top:12px;font-weight:bold;'>Total: R$ ${total.toFixed(2)}</div>`;
+				   cartDiv.innerHTML = html;
+				   document.getElementById('cart-count').innerText = carrinho.reduce((a,b)=>a+b.qtd,0);
+				   // Exibir formulário se houver itens
+				   if (carrinho.length) {
+					   document.getElementById('checkout-form').style.display = 'flex';
+					   document.getElementById('checkout-form').onsubmit = printOrder;
+				   }
+					   if(document.getElementById('checkout-form')) document.getElementById('checkout-form').reset();
+				   function printOrder(e) {
+					   e.preventDefault();
+					   const nome = document.getElementById('cli-nome').value.trim();
+					   const endereco = document.getElementById('cli-endereco').value.trim();
+					   const numero = document.getElementById('cli-numero').value.trim();
+					   const pagamento = document.getElementById('cli-pagamento').value;
+					   let conteudo = `Pedido Space Lanches\n`;
+					   conteudo += `Nome: ${nome}\nEndereço: ${endereco}\nCelular: ${numero}\nPagamento: ${pagamento}\n`;
+					   conteudo += `\nItens do pedido:\n`;
+					   let total = 0;
+					   carrinho.forEach(item => {
+						   const prod = produtos.find(p => p.id === item.id);
+						   const subtotal = prod.preco * item.qtd;
+						   total += subtotal;
+						   conteudo += `- ${prod.nome} (${item.qtd}x) - R$ ${subtotal.toFixed(2)}\n`;
+					   });
+					   conteudo += `\nTotal: R$ ${total.toFixed(2)}`;
+					   // Cria janela para impressão
+					   const printWindow = window.open('', '', 'width=400,height=600');
+					   printWindow.document.write('<pre style="font-size:16px;">' + conteudo + '</pre>');
+					   printWindow.document.close();
+					   printWindow.focus();
+					   printWindow.print();
+				   }
+			   }
+			   function removeFromCart(idx) {
+				   carrinho.splice(idx,1);
+				   renderCart();
+			   }
+		// Carregar produtos do localStorage ou usar padrão
+		let produtos = [];
+		const produtosSalvos = localStorage.getItem('produtos');
+		if (produtosSalvos) {
+			try {
+				produtos = JSON.parse(produtosSalvos);
+			} catch (e) {
+				produtos = [];
+			}
+		} else {
+			produtos = [
+				{id:1, categoria:'artesanais', nome:'Burger Artesanal', preco:28.9, foto:'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80', desc:'Hambúrguer artesanal com ingredientes selecionados.'},
+				{id:2, categoria:'tradicionais', nome:'Burger Tradicional', preco:19.9, foto:'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80', desc:'O clássico hambúrguer tradicional.'},
+				{id:3, categoria:'pizza', nome:'Pizza Calabresa', preco:39.9, foto:'https://images.unsplash.com/photo-1548365328-8b8490b3d4c4?auto=format&fit=crop&w=400&q=80', desc:'Pizza de calabresa com queijo.'},
+				{id:4, categoria:'porcao', nome:'Batata Frita', preco:16.9, foto:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80', desc:'Porção de batata frita crocante.'},
+				{id:5, categoria:'bebidas', nome:'Refrigerante Lata', preco:6.0, foto:'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80', desc:'Bebida gelada para acompanhar.'}
+			];
+		}
+		let categoriaAtual = 'artesanais';
+		function filterCategory(cat) {
+			categoriaAtual = cat;
+			document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+			const idx = ['artesanais','tradicionais','pizza','porcao','bebidas'].indexOf(cat);
+			document.querySelectorAll('.category-btn')[idx].classList.add('active');
+			renderProducts();
+		}
+		function renderProducts() {
+			const container = document.getElementById('products');
+			container.innerHTML = '';
+			produtos.filter(p => p.categoria === categoriaAtual).forEach(prod => {
+				container.innerHTML += `
+					<div class="card">
+						<img src="${prod.foto}" alt="${prod.nome}">
+						<div class="name">${prod.nome}</div>
+						<div class="price">R$ ${prod.preco.toFixed(2)}</div>
+						<div class="desc">${prod.desc}</div>
+						<input class="qty" type="number" min="1" value="1" id="qty-${prod.id}">
+						<button onclick="addToCart(${prod.id})">Adicionar ao Carrinho</button>
+					</div>
+				`;
+			});
+		}
+		window.onload = renderProducts;
+		function addToCart(id) {
+			   const qtd = parseInt(document.getElementById('qty-' + id).value) || 1;
+			   const idx = carrinho.findIndex(item => item.id === id);
+			   if (idx > -1) {
+				   carrinho[idx].qtd += qtd;
+			   } else {
+				   carrinho.push({ id, qtd });
+			   }
+			   document.getElementById('cart-count').innerText = carrinho.reduce((a,b)=>a+b.qtd,0);
+			   // Feedback visual
+			   document.getElementById('cart-count').style.background = '#b6f2d6';
+			   setTimeout(()=>{document.getElementById('cart-count').style.background = '#4ecb8f';}, 400);
+		}
+		   function openAdmin() {
+			   document.getElementById('admin-modal').style.display = 'flex';
+			   document.getElementById('admin-content').innerHTML = `
+				   <h2>Área do Administrador</h2>
+				   <input type='password' id='admin-pass' placeholder='Digite a senha'>
+				   <button class='admin-action-btn' onclick='checkAdminPass()'>Entrar</button>
+				   <div id='admin-error' style='color:red;margin-top:8px;'></div>
+			   `;
+		   }
+		   function closeAdmin() {
+			   document.getElementById('admin-modal').style.display = 'none';
+		   }
+		   function checkAdminPass() {
+			   const senha = document.getElementById('admin-pass').value;
+			   if (senha === '8585') {
+				   showAdminPanel();
+			   } else {
+				   document.getElementById('admin-error').innerText = 'Senha incorreta!';
+			   }
+		   }
+		   function showAdminPanel() {
+			   let html = `<h2>Gerenciar Produtos</h2>`;
+			   html += `<div style='margin-bottom:16px;display:flex;gap:10px;align-items:center;'><select id='admin-cat' onchange='renderAdminProducts()'>`;
+			   html += `<option value='artesanais'>Hambúrgueres Artesanais</option><option value='tradicionais'>Hambúrgueres Tradicionais</option><option value='pizza'>Pizza</option><option value='porcao'>Porção</option><option value='bebidas'>Bebidas</option>`;
+			   html += `</select> <button class='admin-action-btn' onclick='addAdminProduct()'>Adicionar Produto</button>`;
+			   html += `<button class='admin-action-btn' style='background:#4ecb8f;color:#111;font-weight:bold;margin-left:auto;' onclick='saveProdutos()'>Salvar Alterações</button></div>`;
+			   html += `<div id='admin-prod-list'></div>`;
+			   document.getElementById('admin-content').innerHTML = html;
+			   renderAdminProducts();
+		   }
+		// Salvar produtos no localStorage
+		function saveProdutos() {
+			try {
+				localStorage.setItem('produtos', JSON.stringify(produtos));
+				alert('Alterações salvas com sucesso!');
+			} catch (e) {
+				alert('Erro ao salvar: ' + e.message);
+			}
+		}
+		   function renderAdminProducts() {
+			   const cat = document.getElementById('admin-cat').value;
+			   let html = `<table>`;
+			   html += `<tr><th>Foto</th><th>Nome</th><th>Preço</th><th>Descrição</th><th>Ações</th></tr>`;
+			   produtos.filter(p=>p.categoria===cat).forEach((prod,i)=>{
+				   html += `<tr><td><img src='${prod.foto}' style='width:48px;height:48px;object-fit:cover;border-radius:6px;'></td><td>${prod.nome}</td><td>R$ ${prod.preco.toFixed(2)}</td><td>${prod.desc}</td><td><button class='admin-action-btn' onclick='editAdminProduct(${prod.id})'>Editar</button> <button class='admin-action-btn' style='background:#f33;color:#fff;' onclick='deleteAdminProduct(${prod.id})'>Excluir</button></td></tr>`;
+			   });
+			   html += `</table>`;
+			   document.getElementById('admin-prod-list').innerHTML = html;
+		   }
+		   function addAdminProduct() {
+			   if(document.getElementById('admin-add-modal')) return;
+			   const cat = document.getElementById('admin-cat').value;
+			   const modal = document.createElement('div');
+			   modal.id = 'admin-add-modal';
+			   modal.style = 'position:fixed;top:0;left:0;width:100vw;height:100vh;background:#0007;z-index:1100;display:flex;align-items:center;justify-content:center;';
+			   modal.innerHTML = `
+				   <form onsubmit='saveNewProduct(event)' style='background:#fff;padding:28px 20px;border-radius:16px;min-width:260px;max-width:90vw;box-shadow:0 4px 24px #0003;'>
+					   <h3>Novo Produto (${cat.charAt(0).toUpperCase()+cat.slice(1)})</h3>
+					   <input required placeholder='Nome' id='new-prod-nome'><br>
+					   <input required placeholder='Preço' id='new-prod-preco' type='number' min='0' step='0.01'><br>
+					   <input required placeholder='URL da Foto' id='new-prod-foto'>
+					   <div style='margin:8px 0;'>
+						   <label style='font-size:0.98em;'>Ou selecione uma imagem:
+							   <input type='file' id='new-prod-file' accept='image/*' style='display:block;margin-top:4px;'>
+						   </label>
+						   <img id='new-prod-preview' src='' style='display:none;max-width:120px;margin-top:8px;border-radius:8px;'>
+					   </div>
+					   <textarea required placeholder='Descrição' id='new-prod-desc'></textarea><br>
+					   <div style='display:flex;gap:10px;justify-content:flex-end;'>
+						   <button type='submit' class='admin-action-btn'>Salvar</button>
+						   <button type='button' class='admin-action-btn' style='background:#111;color:#fff;' onclick='closeAddModal()'>Cancelar</button>
+					   </div>
+				   </form>
+			   `;
+			   document.body.appendChild(modal);
+		   }
+		   function closeAddModal() {
+			   const modal = document.getElementById('admin-add-modal');
+			   if(modal) modal.remove();
+		   }
+		   function saveNewProduct(e) {
+			   e.preventDefault();
+			   const cat = document.getElementById('admin-cat').value;
+			   let fotoUrl = document.getElementById('new-prod-foto').value;
+			   const fileInput = document.getElementById('new-prod-file');
+			   if (fileInput.files && fileInput.files[0]) {
+				   fotoUrl = window.URL.createObjectURL(fileInput.files[0]);
+			   }
+			   produtos.push({
+				   id: Math.max(0,...produtos.map(p=>p.id))+1,
+				   categoria: cat,
+				   nome: document.getElementById('new-prod-nome').value,
+				   preco: parseFloat(document.getElementById('new-prod-preco').value),
+				   foto: fotoUrl,
+				   desc: document.getElementById('new-prod-desc').value
+			   });
+			   closeAddModal();
+			   renderAdminProducts();
+			   renderProducts();
+		   }
+		// Preview da imagem ao selecionar arquivo
+		document.addEventListener('change', function(e) {
+			if (e.target && e.target.id === 'new-prod-file') {
+				const file = e.target.files[0];
+				const preview = document.getElementById('new-prod-preview');
+				if (file) {
+					preview.src = window.URL.createObjectURL(file);
+					preview.style.display = 'block';
+				} else {
+					preview.src = '';
+					preview.style.display = 'none';
+				}
+			}
+		});
+		   function deleteAdminProduct(id) {
+			   if(confirm('Excluir este produto?')) {
+				   const idx = produtos.findIndex(p=>p.id===id);
+				   if(idx>-1) produtos.splice(idx,1);
+				   saveProdutos();
+				   renderAdminProducts();
+				   renderProducts();
+			   }
+		   }
+		   function editAdminProduct(id) {
+			   if(document.getElementById('admin-edit-modal')) return;
+			   const prod = produtos.find(p=>p.id===id);
+			   const modal = document.createElement('div');
+			   modal.id = 'admin-edit-modal';
+			   modal.style = 'position:fixed;top:0;left:0;width:100vw;height:100vh;background:#0007;z-index:1100;display:flex;align-items:center;justify-content:center;';
+			   modal.innerHTML = `
+				   <form onsubmit='saveEditProduct(event,${id})' style='background:#fff;padding:28px 20px;border-radius:16px;min-width:260px;max-width:90vw;box-shadow:0 4px 24px #0003;'>
+					   <h3>Editar Produto</h3>
+					   <input required placeholder='Nome' id='edit-prod-nome' value='${prod.nome}'><br>
+					   <input required placeholder='Preço' id='edit-prod-preco' type='number' min='0' step='0.01' value='${prod.preco}'><br>
+					   <input required placeholder='URL da Foto' id='edit-prod-foto' value='${prod.foto}'><br>
+					   <textarea required placeholder='Descrição' id='edit-prod-desc'>${prod.desc}</textarea><br>
+					   <div style='display:flex;gap:10px;justify-content:flex-end;'>
+						   <button type='submit' class='admin-action-btn'>Salvar</button>
+						   <button type='button' class='admin-action-btn' style='background:#111;color:#fff;' onclick='closeEditModal()'>Cancelar</button>
+					   </div>
+				   </form>
+			   `;
+			   document.body.appendChild(modal);
+		   }
+		   function closeEditModal() {
+			   const modal = document.getElementById('admin-edit-modal');
+			   if(modal) modal.remove();
+		   }
+		   function saveEditProduct(e,id) {
+			   e.preventDefault();
+			   const prod = produtos.find(p=>p.id===id);
+			   prod.nome = document.getElementById('edit-prod-nome').value;
+			   prod.preco = parseFloat(document.getElementById('edit-prod-preco').value);
+			   prod.foto = document.getElementById('edit-prod-foto').value;
+			   prod.desc = document.getElementById('edit-prod-desc').value;
+			   closeEditModal();
+			   renderAdminProducts();
+			   renderProducts();
+		   }
+	</script>
+</body>
+</html>
